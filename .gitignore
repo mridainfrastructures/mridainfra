@@ -1,0 +1,12 @@
+.env.local
+.mrida/
+.next/
+next-env.d.ts
+node_modules/
+*.tsbuildinfo
+
+.env*
+!.env.example
+.netlify/
+*.db*
+Interior_design_architectural_ex_e97c17ee_1080p_gwr_video_mvp-ezgif-split/
