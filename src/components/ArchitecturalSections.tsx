@@ -15,6 +15,7 @@ import {
 import TiltedGridShowcase from "./TiltedGridShowcase";
 import ProcessFlowchartSection from "./ProcessFlowchartSection";
 import SocialReviewsSection from "./SocialReviewsSection";
+import CustomerReviews from "./CustomerReviews";
 import Footer from "./Footer";
 import type { SocialAndReviewsPayload } from "@/lib/socialReviews";
 
@@ -95,7 +96,7 @@ export default function ArchitecturalSections({
 }: {
   socialData: SocialAndReviewsPayload;
 }) {
-  const { portfolio } = useSiteContent();
+  const { portfolio, customerReviews } = useSiteContent();
   return (
     <div className="bg-white text-[#111114]">
       {/* SECTION 1: DESIGN SHOWCASE (#architecture) */}
@@ -273,6 +274,7 @@ export default function ArchitecturalSections({
         </div>
       </section>
 
+      <CustomerReviews reviews={customerReviews} />
       <SocialReviewsSection initialData={socialData} />
 
       <Footer />

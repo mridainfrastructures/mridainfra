@@ -14,7 +14,7 @@
   --text-body: rgba(255, 255, 255, 0.72);
 }
 
-html:has(.space-viewer[open]) {
+html:has(.space-viewer[open], .review-viewer[open]) {
   overflow: hidden;
 }
 

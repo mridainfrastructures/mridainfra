@@ -43,7 +43,15 @@ const defaults = {
   chart: PROJECT_ANALYTICS_BY_YEAR,
   revision: 0,
 };
-export type Content = typeof defaults;
+export type CustomerReview = {
+  videoUrl: string;
+  // A still selected at the start of the customer's first spoken line.
+  posterUrl: string;
+  posterPosition?: string;
+  name?: string;
+  duration?: string;
+};
+export type Content = typeof defaults & { customerReviews?: CustomerReview[] };
 export async function content(): Promise<Content> {
   let site: Content;
   if (usesMongoDB()) {
