@@ -57,7 +57,7 @@ function PortfolioCategoryCard({
             type="button"
             onClick={() => onOpenLightbox(space, activeIndex)}
             aria-label={`Open full view of ${current.caption}`}
-            className="pointer-events-auto inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-[#111114] shadow-sm transition-colors hover:bg-white"
+            className="pointer-events-auto inline-flex h-8 w-8 items-center justify-center rounded-full bg-transparent text-white drop-shadow-[0_1px_3px_rgba(0,0,0,0.95)] transition-transform hover:scale-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
           >
             <ZoomIn className="h-3.5 w-3.5" />
           </button>
@@ -70,7 +70,7 @@ function PortfolioCategoryCard({
               type="button"
               onClick={handlePrev}
               aria-label={`Previous ${space.name} image`}
-              className="absolute left-2.5 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/85 text-[#111114] shadow-sm transition-all hover:bg-white"
+              className="absolute left-2.5 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-transparent text-white drop-shadow-[0_1px_3px_rgba(0,0,0,0.95)] transition-transform hover:scale-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
             >
               <ChevronLeft size={22} aria-hidden="true" />
             </button>
@@ -78,7 +78,7 @@ function PortfolioCategoryCard({
               type="button"
               onClick={handleNext}
               aria-label={`Next ${space.name} image`}
-              className="absolute right-2.5 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/85 text-[#111114] shadow-sm transition-all hover:bg-white"
+              className="absolute right-2.5 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-transparent text-white drop-shadow-[0_1px_3px_rgba(0,0,0,0.95)] transition-transform hover:scale-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
             >
               <ChevronRight size={22} aria-hidden="true" />
             </button>

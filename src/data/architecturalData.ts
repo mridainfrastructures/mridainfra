@@ -502,11 +502,6 @@ export const PORTFOLIO_SPACES: PortfolioSpace[] = [
       "We place storage, worktops and appliances around the way you cook, keeping everyday utensils within reach.",
     images: [
       {
-        src: "/media/portfolio/kitchen-04.webp",
-        caption: "Sage & Walnut Peninsula Kitchen",
-        alt: "Sage green and walnut modular kitchen with brushed brass handles and terrazzo backsplash",
-      },
-      {
         src: "/media/portfolio/kitchen-02.webp",
         caption: "Champagne Handleless Island Kitchen",
         alt: "Luxury island modular kitchen with champagne matte handleless cabinetry and Calacatta quartz waterfall counter",
@@ -525,6 +520,11 @@ export const PORTFOLIO_SPACES: PortfolioSpace[] = [
         src: "/media/portfolio/kitchen-05.webp",
         caption: "Walnut & Bronze Glass Villa Kitchen",
         alt: "Walnut and smoked bronze glass villa kitchen with marble island and wine showcase",
+      },
+      {
+        src: "/media/gallery/gallery-05.webp",
+        caption: "Graphite & Teak Corner Kitchen",
+        alt: "Graphite corner kitchen with black counters, teak panelling and illuminated glass cabinets",
       },
     ],
   },
