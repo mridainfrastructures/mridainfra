@@ -766,6 +766,7 @@ export const MRIDA_CONTACT = {
   address: "VL Puram, Rehmath Nagar Colony, Rajamahendravaram",
   region: "Serving across Andhra Pradesh & Telangana",
   website: "https://mridainfra.com",
+  instagram: "https://www.instagram.com/mrida_infra",
   youtube: "https://youtube.com/@mridainfra?si=Vp7u91pvcoTeHiFg",
   facebook: "https://www.facebook.com/MridaInfra",
 };

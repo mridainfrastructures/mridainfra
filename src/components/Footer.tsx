@@ -4,6 +4,7 @@ import React from "react";
 import Link from "next/link";
 import {
   Facebook,
+  Instagram,
   Mail,
   MapPin,
   Phone,
@@ -13,6 +14,12 @@ import CookieSettingsTrigger from "@/components/CookieSettingsTrigger";
 import { MRIDA_CONTACT } from "@/data/architecturalData";
 
 const SOCIAL_LINKS = [
+  {
+    label: "Instagram",
+    ariaLabel: "Follow Mrida Infra on Instagram",
+    href: MRIDA_CONTACT.instagram,
+    Icon: Instagram,
+  },
   {
     label: "YouTube",
     ariaLabel: "Subscribe to Mrida Infra on YouTube",
