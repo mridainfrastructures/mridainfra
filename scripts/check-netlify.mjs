@@ -18,9 +18,6 @@ for (const file of readdirSync("src", { recursive: true })) {
   const source = readFileSync(join("src", file), "utf8");
   for (const [url] of source.matchAll(/\/[\w/-]+\.(?:webp|mp4|jpg|png|svg)\b/g)) assets.add(url);
 }
-const feed = JSON.parse(readFileSync("src/data/instagram.json", "utf8"));
-assets.add(feed.avatarUrl);
-for (const post of feed.posts) assets.add(post.imageUrl);
 for (let frame = 1; frame <= 300; frame++) {
   assets.add("/media/sequence/ezgif-frame-" + String(frame).padStart(3, "0") + ".webp");
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { ZoomIn, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, ZoomIn, X } from "lucide-react";
 
 export interface GalleryPhoto {
   src: string;
@@ -208,9 +208,9 @@ export default function ProjectGallery() {
                   COMPLETED_GALLERY_PHOTOS.length
               );
             }}
-            className="absolute left-3 top-1/2 z-10 inline-flex h-10 px-3 text-xs font-medium -translate-y-1/2 items-center justify-center rounded-full bg-white/15 text-white transition-colors hover:bg-white/25 sm:left-6"
+            className="absolute left-3 top-1/2 z-10 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/15 text-white transition-colors hover:bg-white/25 sm:left-6"
           >
-            Prev
+            <ChevronLeft size={22} aria-hidden="true" />
           </button>
 
           <div
@@ -243,9 +243,9 @@ export default function ProjectGallery() {
                 (lightboxIndex + 1) % COMPLETED_GALLERY_PHOTOS.length
               );
             }}
-            className="absolute right-3 top-1/2 z-10 inline-flex h-10 px-3 text-xs font-medium -translate-y-1/2 items-center justify-center rounded-full bg-white/15 text-white transition-colors hover:bg-white/25 sm:right-6"
+            className="absolute right-3 top-1/2 z-10 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/15 text-white transition-colors hover:bg-white/25 sm:right-6"
           >
-            Next
+            <ChevronRight size={22} aria-hidden="true" />
           </button>
         </div>
       )}

@@ -502,9 +502,9 @@ export const PORTFOLIO_SPACES: PortfolioSpace[] = [
       "We place storage, worktops and appliances around the way you cook, keeping everyday utensils within reach.",
     images: [
       {
-        src: "/media/portfolio/kitchen-01.webp",
-        caption: "Charcoal Matte & Teak L-Kitchen",
-        alt: "L-shaped charcoal matte and warm teak wood modular kitchen with fluted glass backlit cabinets",
+        src: "/media/portfolio/kitchen-04.webp",
+        caption: "Sage & Walnut Peninsula Kitchen",
+        alt: "Sage green and walnut modular kitchen with brushed brass handles and terrazzo backsplash",
       },
       {
         src: "/media/portfolio/kitchen-02.webp",
@@ -512,14 +512,14 @@ export const PORTFOLIO_SPACES: PortfolioSpace[] = [
         alt: "Luxury island modular kitchen with champagne matte handleless cabinetry and Calacatta quartz waterfall counter",
       },
       {
+        src: "/media/portfolio/kitchen-01.webp",
+        caption: "Charcoal Matte & Teak L-Kitchen",
+        alt: "L-shaped charcoal matte and warm teak wood modular kitchen with fluted glass backlit cabinets",
+      },
+      {
         src: "/media/portfolio/kitchen-03.webp",
         caption: "Minimalist White & Oak Parallel Kitchen",
         alt: "Minimalist white and natural oak modular parallel kitchen with built-in tall pantry oven tower",
-      },
-      {
-        src: "/media/portfolio/kitchen-04.webp",
-        caption: "Sage & Walnut Peninsula Kitchen",
-        alt: "Sage green and walnut modular kitchen with brushed brass handles and terrazzo backsplash",
       },
       {
         src: "/media/portfolio/kitchen-05.webp",
@@ -766,7 +766,6 @@ export const MRIDA_CONTACT = {
   address: "VL Puram, Rehmath Nagar Colony, Rajamahendravaram",
   region: "Serving across Andhra Pradesh & Telangana",
   website: "https://mridainfra.com",
-  instagram: "https://www.instagram.com/mrida_infra",
   youtube: "https://youtube.com/@mridainfra?si=Vp7u91pvcoTeHiFg",
   facebook: "https://www.facebook.com/MridaInfra",
 };

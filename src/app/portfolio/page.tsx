@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { X, ZoomIn } from "lucide-react";
+import { ChevronLeft, ChevronRight, X, ZoomIn } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import VillaSketchBackground from "@/components/VillaSketchBackground";
@@ -70,17 +70,17 @@ function PortfolioCategoryCard({
               type="button"
               onClick={handlePrev}
               aria-label={`Previous ${space.name} image`}
-              className="absolute left-2.5 top-1/2 inline-flex h-8 px-3 text-xs font-medium -translate-y-1/2 items-center justify-center rounded-full bg-white/85 text-[#111114] shadow-sm transition-all hover:bg-white"
+              className="absolute left-2.5 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/85 text-[#111114] shadow-sm transition-all hover:bg-white"
             >
-              Prev
+              <ChevronLeft size={22} aria-hidden="true" />
             </button>
             <button
               type="button"
               onClick={handleNext}
               aria-label={`Next ${space.name} image`}
-              className="absolute right-2.5 top-1/2 inline-flex h-8 px-3 text-xs font-medium -translate-y-1/2 items-center justify-center rounded-full bg-white/85 text-[#111114] shadow-sm transition-all hover:bg-white"
+              className="absolute right-2.5 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/85 text-[#111114] shadow-sm transition-all hover:bg-white"
             >
-              Next
+              <ChevronRight size={22} aria-hidden="true" />
             </button>
           </>
         )}
@@ -328,9 +328,9 @@ export default function PortfolioPage() {
                       : null
                   );
                 }}
-                className="absolute left-3 top-1/2 z-10 inline-flex h-10 px-3 text-xs font-medium -translate-y-1/2 items-center justify-center rounded-full bg-white/15 text-white transition-colors hover:bg-white/25 sm:left-6"
+                className="absolute left-3 top-1/2 z-10 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/15 text-white transition-colors hover:bg-white/25 sm:left-6"
               >
-                Prev
+                <ChevronLeft size={22} aria-hidden="true" />
               </button>
               <button
                 type="button"
@@ -347,9 +347,9 @@ export default function PortfolioPage() {
                       : null
                   );
                 }}
-                className="absolute right-3 top-1/2 z-10 inline-flex h-10 px-3 text-xs font-medium -translate-y-1/2 items-center justify-center rounded-full bg-white/15 text-white transition-colors hover:bg-white/25 sm:right-6"
+                className="absolute right-3 top-1/2 z-10 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/15 text-white transition-colors hover:bg-white/25 sm:right-6"
               >
-                Next
+                <ChevronRight size={22} aria-hidden="true" />
               </button>
             </>
           )}

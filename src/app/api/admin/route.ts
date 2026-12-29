@@ -42,9 +42,6 @@ const status = z.object({
   id: index,
   status: z.enum(["New", "Contacted", "Closed"]),
 });
-const chart = z.object({
-  counts: z.array(z.number().int().min(0).max(1000000)),
-});
 const photo = z.object({
   group: index,
   index: index.or(z.literal("new")),
@@ -196,15 +193,6 @@ export async function POST(req: Request) {
       list[i === "new" ? list.length : i] = updated;
       if (!bytes) oldSrc = undefined;
     }
-  } else if (body?.action === "chart") {
-    const input = chart.safeParse(body);
-    const snapshot = site.chart[0];
-    if (!input.success || input.data.counts.length !== snapshot.slices.length)
-      return error("Invalid project counts.");
-    snapshot.slices.forEach((s, i) => (s.count = input.data.counts[i]));
-    snapshot.totalProjects = input.data.counts.reduce((a, b) => a + b, 0);
-    snapshot.ongoingProjects =
-      snapshot.slices.find((s) => s.id === "ongoing")?.count ?? 0;
   } else return error("Unknown action");
   if (usesMongoDB()) {
     const collection = await sites();

@@ -1,15 +1,4 @@
-"use client";
-
-import React, { useState } from "react";
-import {
-  Film,
-  Heart,
-  Instagram,
-  Layers,
-  MapPin,
-  MessageCircle,
-  Star,
-} from "lucide-react";
+import { MapPin, Star } from "lucide-react";
 import type { SocialAndReviewsPayload } from "@/lib/socialReviews";
 
 function GoogleGlyph() {
@@ -44,16 +33,8 @@ export default function SocialReviewsSection({
 }: {
   initialData: SocialAndReviewsPayload;
 }) {
-  const { instagram, google } = initialData;
-  const [avatarFailed, setAvatarFailed] = useState(false);
-  const [mediaFilter, setMediaFilter] = useState<"ALL" | "REELS" | "POSTS">("ALL");
-
-  const filteredPosts = instagram.posts.filter((post) => {
-    if (mediaFilter === "REELS") return post.mediaType === "VIDEO";
-    if (mediaFilter === "POSTS") return post.mediaType !== "VIDEO";
-    return true;
-  });
-
+  const { google } = initialData;
+  if (google.status !== "live" || !google.reviews.length) return null;
   return (
     <section
       id="social-reviews"
@@ -76,21 +57,9 @@ export default function SocialReviewsSection({
               <MapPin className="h-3.5 w-3.5 text-[#3F3F46]" />
               <span>Google Business Page</span>
             </a>
-            <a
-              href={instagram.profileUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-[#111114] px-4 py-2 font-mono text-[10px] tracking-[0.18em] text-white uppercase transition-colors hover:bg-[#3F3F46]"
-            >
-              <Instagram className="h-3.5 w-3.5" />
-              <span>{instagram.username}</span>
-            </a>
           </div>
         </div>
-
-        {/* BLOCK 1: LIVE GOOGLE BUSINESS PROFILE REVIEWS (shown only when live API key returns reviews) */}
-        {google.status === "live" && google.reviews.length > 0 && (
-        <div className="light-glass-card mb-12 rounded-[28px] p-6 sm:p-8">
+        <div className="light-glass-card rounded-[28px] p-6 sm:p-8">
           <div className="flex flex-col justify-between gap-5 border-b border-black/10 pb-6 sm:flex-row sm:items-center">
             <div className="flex items-start gap-3.5">
               <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-black/10 bg-white shadow-sm">
@@ -208,158 +177,6 @@ export default function SocialReviewsSection({
               </article>
             ))}
           </div>
-        </div>
-        )}
-
-        {/* BLOCK 2: LIVE INSTAGRAM FEED (@mrida_infra) */}
-        <div className="light-glass-card rounded-[28px] p-6 sm:p-8">
-          <div className="mb-6 flex flex-col justify-between gap-4 border-b border-black/10 pb-6 sm:flex-row sm:items-center">
-            <div className="flex items-center gap-3.5">
-              {instagram.avatarUrl && !avatarFailed ? (
-                /* eslint-disable-next-line @next/next/no-img-element */
-                <img
-                  src={instagram.avatarUrl}
-                  alt={`${instagram.username} official Instagram profile avatar`}
-                  onError={() => setAvatarFailed(true)}
-                  className="h-11 w-11 rounded-full border border-black/10 object-cover"
-                />
-              ) : (
-                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#3F3F46]/15 text-[#3F3F46]">
-                  <Instagram className="h-5 w-5" />
-                </span>
-              )}
-              <div>
-                <div className="flex flex-wrap items-center gap-2">
-                  <h3 className="text-base font-semibold text-[#111114]">
-                    {instagram.username}
-                  </h3>
-                  <span className="inline-flex items-center gap-1 rounded-full border border-black/10 bg-white px-2.5 py-0.5 font-mono text-[9px] font-medium tracking-[0.14em] text-[#52525B] uppercase">
-                    {instagram.status === "live" ? "Live Feed" : "Instagram"}
-                  </span>
-                </div>
-                <p className="mt-0.5 text-xs text-[#52525B]">
-                  Recent site walkthroughs, client handover reels &amp; interior
-                  reveals from {instagram.username}
-                </p>
-              </div>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2.5">
-              <div
-                role="tablist"
-                aria-label="Filter Instagram media"
-                className="inline-flex items-center gap-1 rounded-full border border-black/10 bg-white p-1"
-              >
-                {(
-                  [
-                    { id: "ALL", label: "All" },
-                    { id: "REELS", label: "Reels" },
-                    { id: "POSTS", label: "Posts" },
-                  ] as const
-                ).map((tab) => (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={mediaFilter === tab.id}
-                    onClick={() => setMediaFilter(tab.id)}
-                    className={`rounded-full px-3 py-1 font-mono text-[10px] font-medium tracking-[0.12em] uppercase transition-colors ${
-                      mediaFilter === tab.id
-                        ? "bg-[#111114] text-white"
-                        : "text-[#52525B] hover:text-[#111114]"
-                    }`}
-                  >
-                    {tab.label}
-                  </button>
-                ))}
-              </div>
-              <a
-                href={instagram.profileUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-[#111114] px-5 py-2.5 text-xs font-medium tracking-[0.12em] text-white uppercase transition-colors hover:bg-[#3F3F46]"
-              >
-                <Instagram className="h-3.5 w-3.5" />
-                <span>Follow {instagram.username}</span>
-              </a>
-            </div>
-          </div>
-
-          {filteredPosts.length > 0 ? (
-            <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-              {filteredPosts.map((post) => (
-                <a
-                  key={post.id}
-                  href={post.permalink}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="group overflow-hidden rounded-[22px] border border-black/10 bg-white transition-transform duration-300 hover:-translate-y-1 hover:shadow-[0_14px_32px_rgba(17,17,20,0.08)]"
-                >
-                  <div className="relative aspect-[4/5] w-full overflow-hidden bg-white">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={post.imageUrl}
-                      alt={`${post.cleanCaption.slice(0, 90)} — Instagram post by ${instagram.username}`}
-                      loading="lazy"
-                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                    />
-                    <span className="absolute right-2.5 top-2.5 inline-flex items-center gap-1 rounded-full bg-black/65 px-2.5 py-1 font-mono text-[9px] tracking-[0.14em] text-white uppercase">
-                      {post.mediaType === "VIDEO" ? (
-                        <>
-                          <Film className="h-3 w-3 text-white" />
-                          <span>Reel</span>
-                        </>
-                      ) : post.mediaType === "CAROUSEL_ALBUM" ? (
-                        <>
-                          <Layers className="h-3 w-3 text-white" />
-                          <span>Gallery</span>
-                        </>
-                      ) : (
-                        <span>Post</span>
-                      )}
-                    </span>
-                  </div>
-
-                  <div className="p-3.5 sm:p-4">
-                    <p className="line-clamp-2 text-xs leading-relaxed text-[#111114]">
-                      {post.cleanCaption}
-                    </p>
-                    <div className="mt-3 flex items-center justify-between border-t border-black/10 pt-2.5 font-mono text-[10px] text-[#52525B]">
-                      <div className="flex items-center gap-3">
-                        <span className="inline-flex items-center gap-1">
-                          <Heart className="h-3 w-3 text-[#3F3F46]" />
-                          {post.likeCount ?? "—"}
-                        </span>
-                        <span className="inline-flex items-center gap-1">
-                          <MessageCircle className="h-3 w-3 text-[#3F3F46]" />
-                          {post.commentsCount ?? "—"}
-                        </span>
-                      </div>
-                      <span>{post.date}</span>
-                    </div>
-                  </div>
-                </a>
-              ))}
-            </div>
-          ) : (
-            <div className="rounded-[20px] border border-dashed border-black/15 bg-white p-6 text-center">
-              <p className="text-sm font-medium text-[#111114]">
-                Instagram feed temporarily unavailable
-              </p>
-              <p className="mt-1 text-xs text-[#52525B]">
-                Visit{" "}
-                <a
-                  href={instagram.profileUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="font-medium text-[#3F3F46] underline"
-                >
-                  {instagram.profileUrl}
-                </a>{" "}
-                directly to explore our latest projects and reels.
-              </p>
-            </div>
-          )}
         </div>
       </div>
     </section>

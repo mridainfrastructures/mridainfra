@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { X } from "lucide-react";
+import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { TiltedGridHero } from "@/components/ui/tilted-grid-hero";
 import { useSiteContent } from "@/components/SiteContent";
 
@@ -84,9 +84,9 @@ export default function TiltedGridShowcase() {
                     (lightboxIndex - 1 + gallery.length) % gallery.length,
                   );
                 }}
-                className="absolute left-3 top-1/2 z-10 inline-flex h-10 px-3 text-xs font-medium -translate-y-1/2 items-center justify-center rounded-full bg-white/15 text-white transition-colors hover:bg-white/25 sm:left-6"
+                className="absolute left-3 top-1/2 z-10 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/15 text-white transition-colors hover:bg-white/25 sm:left-6"
               >
-                Prev
+                <ChevronLeft size={22} aria-hidden="true" />
               </button>
               <button
                 type="button"
@@ -95,9 +95,9 @@ export default function TiltedGridShowcase() {
                   e.stopPropagation();
                   setLightboxIndex((lightboxIndex + 1) % gallery.length);
                 }}
-                className="absolute right-3 top-1/2 z-10 inline-flex h-10 px-3 text-xs font-medium -translate-y-1/2 items-center justify-center rounded-full bg-white/15 text-white transition-colors hover:bg-white/25 sm:right-6"
+                className="absolute right-3 top-1/2 z-10 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/15 text-white transition-colors hover:bg-white/25 sm:right-6"
               >
-                Next
+                <ChevronRight size={22} aria-hidden="true" />
               </button>
             </>
           )}

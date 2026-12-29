@@ -1,28 +1,3 @@
-import { fetchLiveInstagramFeed } from "./instagram";
-
-export interface InstagramPostItem {
-  id: string;
-  mediaType: "IMAGE" | "VIDEO" | "CAROUSEL_ALBUM";
-  mediaProductType?: string;
-  imageUrl: string;
-  permalink: string;
-  caption: string;
-  cleanCaption: string;
-  date: string;
-  likeCount: number | null;
-  commentsCount: number | null;
-}
-
-export interface InstagramFeedResult {
-  status: "live" | "saved";
-  username: string;
-  displayName: string;
-  avatarUrl: string;
-  profileUrl: string;
-  posts: InstagramPostItem[];
-  fetchedAt: string;
-}
-
 export interface GoogleReviewItem {
   id: string;
   authorName: string;
@@ -45,7 +20,6 @@ export interface GoogleBusinessResult {
 }
 
 export interface SocialAndReviewsPayload {
-  instagram: InstagramFeedResult;
   google: GoogleBusinessResult;
 }
 
@@ -210,9 +184,5 @@ export async function fetchLiveGoogleBusinessReviews(): Promise<GoogleBusinessRe
 }
 
 export async function getSocialAndReviewsData(): Promise<SocialAndReviewsPayload> {
-  const [instagram, google] = await Promise.all([
-    fetchLiveInstagramFeed(),
-    fetchLiveGoogleBusinessReviews(),
-  ]);
-  return { instagram, google };
+  return { google: await fetchLiveGoogleBusinessReviews() };
 }

@@ -20,7 +20,6 @@ import {
   EyeOff,
   Inbox,
   Images,
-  ChartPie,
   Menu,
   BriefcaseBusiness,
   Mail,
@@ -466,55 +465,6 @@ function InboxList({
   );
 }
 
-function ChartEditor({ site, save }: { site: Content; save: Save }) {
-  const [counts, set] = useState(
-    site.chart[0].slices.map((s) => String(s.count ?? 0)),
-  );
-  return (
-    <Card>
-      <h2 className="font-semibold">Homepage project breakdown</h2>
-      <form
-        className="space-y-5"
-        onSubmit={(e) => {
-          e.preventDefault();
-          save({
-            action: "chart",
-            revision: site.revision,
-            counts: counts.map(Number),
-          });
-        }}
-      >
-        {site.chart[0].slices.map((slice, i) => (
-          <label key={slice.id} className="flex items-center gap-3">
-            <span
-              className="size-3 rounded-full"
-              style={{ background: slice.color }}
-            />
-            {slice.label}
-            <span className="ml-auto w-28">
-              <input
-                className={input}
-                type="number"
-                min={0}
-                max={1000000}
-                required
-                value={counts[i]}
-                onChange={(e) =>
-                  set(counts.map((n, j) => (i === j ? e.target.value : n)))
-                }
-              />
-            </span>
-          </label>
-        ))}
-        <p className="border-t pt-4 font-semibold">
-          Total projects, {counts.reduce((a, b) => a + Number(b), 0)}
-        </p>
-        <button className={button}>Publish chart</button>
-      </form>
-    </Card>
-  );
-}
-
 function Photos({
   site,
   portfolio,
@@ -723,7 +673,6 @@ function PasswordForm({ save }: { save: Save }) {
 const tabs = [
   ["Overview", BarChart3],
   ["Inquiries", Inbox],
-  ["Project chart", ChartPie],
   ["Gallery", Images],
   ["Portfolio", BriefcaseBusiness],
   ["Change password", LockKeyhole],
@@ -822,17 +771,15 @@ export function App1({ data }: { data: Dashboard }) {
                 selected={selected}
                 showAll={() => go(1)}
               />
-            ) : tab === 2 ? (
-              <ChartEditor site={data.site} save={save} />
-            ) : tab === 5 ? (
+            ) : tab === 4 ? (
               <PasswordForm save={save} />
-            ) : tab === 6 ? (
+            ) : tab === 5 ? (
               <EmailForm save={save} email={data.loginEmail} />
             ) : (
               <Photos
                 key={tab}
                 site={data.site}
-                portfolio={tab === 4}
+                portfolio={tab === 3}
                 save={save}
               />
             )}

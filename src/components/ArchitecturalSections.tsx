@@ -13,7 +13,6 @@ import {
   type PortfolioSpace,
 } from "@/data/architecturalData";
 import TiltedGridShowcase from "./TiltedGridShowcase";
-import ProjectAnalyticsSection from "./ProjectAnalyticsSection";
 import ProcessFlowchartSection from "./ProcessFlowchartSection";
 import SocialReviewsSection from "./SocialReviewsSection";
 import Footer from "./Footer";
@@ -220,9 +219,6 @@ export default function ArchitecturalSections({
           ))}
         </div>
       </section>
-
-      {/* PROJECT DATA ANALYTICS & PIE CHART (#analytics) */}
-      <ProjectAnalyticsSection />
 
       {/* END-TO-END PROCESS FLOWCHART (#process-flowchart) */}
       <ProcessFlowchartSection />
